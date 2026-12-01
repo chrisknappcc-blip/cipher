@@ -7,6 +7,7 @@ import PipelineReviewView from './PipelineReviewView'
 import ResourcesView from './ResourcesView'
 import DebriefsView from './DebriefsView'
 import MarketIntelView from './MarketIntelView'
+import CleanupView from './CleanupView'
 
 // ─── Persona detection ────────────────────────────────────────────────────────
 const PERSONAS = {
@@ -2625,6 +2626,7 @@ export default function Dashboard({ user, theme, toggleTheme, colorTheme, update
     { key:'meetings-tracker', label:'Meetings', icon:'calendar', color:'var(--nav-goldoverview)' },
     { key:'debriefs',      label:'Debriefs', icon:'mic',     color:'var(--nav-debriefs, #8A5FBF)' },
     { key:'market-intel',  label:'Market Intel', icon:'pin', color:'var(--nav-intel, #0E7C86)' },
+    { key:'crm-cleanup',   label:'Cleanup', icon:'grid', color:'var(--nav-cleanup, #B7791F)' },
     { key:'reports',       label:'Reports', icon:'chart',    color:'var(--nav-reports)' },
     { key:'pipeline-review', label:'Pipeline Review', icon:'pipeline', color:'var(--nav-pipeline)' },
     { key:'team',          label:'Team',    icon:'users',    color:'var(--nav-team)' },
@@ -2790,6 +2792,10 @@ export default function Dashboard({ user, theme, toggleTheme, colorTheme, update
 
         {activeTab === 'market-intel' && (
           <MarketIntelView getToken={getToken} currentUserName={_userFullName} />
+        )}
+
+        {activeTab === 'crm-cleanup' && (
+          <CleanupView getToken={getToken} />
         )}
 
         {activeTab === 'dashboard' && (
