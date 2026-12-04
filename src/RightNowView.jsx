@@ -646,6 +646,16 @@ export default function RightNowView({ getToken, user }) {
                         <RepInfoLine item={item} />
                         <div style={{ fontSize: 11.5, color: 'var(--text-secondary)', marginTop: 2 }}>{item.whyTag}</div>
                       </div>
+                      <button onClick={(e) => { e.stopPropagation(); if (!viewingUserId) markDone(item) }}
+                        disabled={!!viewingUserId}
+                        title={viewingUserId ? 'Read-only — viewing a teammate\'s queue' : 'Dismiss from this session'}
+                        style={{
+                          flexShrink: 0, fontSize: 11, padding: '5px 10px', borderRadius: 8, cursor: viewingUserId ? 'not-allowed' : 'pointer',
+                          background: 'none', color: 'var(--text-tertiary)', border: '1px solid var(--border-strong)',
+                          opacity: viewingUserId ? 0.4 : 1,
+                        }}>
+                        ✓ Done
+                      </button>
                     </div>
                   ))}
                 </div>
@@ -695,6 +705,16 @@ export default function RightNowView({ getToken, user }) {
                             <span style={{ color: 'var(--text-tertiary)' }}>Why: </span>{item.rationale || item.whyTag}
                           </div>
                         </div>
+                        <button onClick={(e) => { e.stopPropagation(); if (!viewingUserId) markDone(item) }}
+                          disabled={!!viewingUserId}
+                          title={viewingUserId ? 'Read-only — viewing a teammate\'s queue' : (item.source === 'todo' ? 'Mark complete' : 'Dismiss from this session')}
+                          style={{
+                            flexShrink: 0, fontSize: 11, padding: '5px 10px', borderRadius: 8, cursor: viewingUserId ? 'not-allowed' : 'pointer',
+                            background: 'none', color: 'var(--text-tertiary)', border: '1px solid var(--border-strong)',
+                            opacity: viewingUserId ? 0.4 : 1,
+                          }}>
+                          {item.source === 'todo' ? '✓ Complete' : '✓ Done'}
+                        </button>
                         <button onClick={(e) => { e.stopPropagation(); if (!viewingUserId) togglePin(item.id, name) }}
                           disabled={!!viewingUserId}
                           title={viewingUserId ? 'Read-only — viewing a teammate\'s queue' : undefined}
@@ -865,6 +885,12 @@ export default function RightNowView({ getToken, user }) {
             <div style={{ marginBottom: 14 }}>
               <RepInfoLine item={selectedItem} />
             </div>
+            {!viewingUserId && queue.some(i => i.id === selectedItem.id) && (
+              <button onClick={() => { markDone(selectedItem); setSelectedId(null) }}
+                style={{ marginBottom: 14, fontSize: 12, padding: '6px 12px', borderRadius: 8, cursor: 'pointer', background: 'var(--accent)', color: '#fff', border: 'none' }}>
+                {selectedItem.source === 'todo' ? '✓ Mark complete' : '✓ Mark done'}
+              </button>
+            )}
             {contactDetail?.lastSequenceName && (
               <div style={{ fontSize: 11.5, color: 'var(--text-tertiary)', marginBottom: 14 }}>
                 Last sequence: {contactDetail.lastSequenceName}
